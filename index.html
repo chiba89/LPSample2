@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【美容師求人】私らしく輝ける場所が、ここにある。</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* * DESIGN CONCEPT: "MODERN FEMININE SALON"
+         * Keywords: Clean, Soft, Emotion, Mobile-First
+         * Color: Greige, Dusty Pink, White
+         */
+        
+        :root {
+            --primary: #b08d79; /* Greige (落ち着いた大人っぽさ) */
+            --primary-light: #fdfcf8; /* Off White */
+            --accent: #dfaeb2; /* Dusty Pink (女性らしさ) */
+            --text-main: #4a4a4a;
+            --text-light: #888888;
+            --bg-body: #faf9f7;
+            --shadow-soft: 0 10px 30px rgba(176, 141, 121, 0.1);
+            --gradient-fem: linear-gradient(135deg, #eecda3 0%, #ef629f 100%); /* ボタン用 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            padding-bottom: 80px; /* Space for sticky CTA */
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Shippori Mincho', serif;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px; /* 女性向けは見幅を狭くして読みやすく */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- UI COMPONENTS --- */
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(176, 141, 121, 0.4);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            background: #9c7b68;
+            box-shadow: 0 8px 20px rgba(176, 141, 121, 0.5);
+        }
+
+        .btn-line {
+            background: #06c755;
+            color: white;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* --- 1. SENSORY: HERO SECTION (Cinematic) --- */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            /* 明るく柔らかいフィルター */
+            filter: brightness(1.1) contrast(0.9); 
+            z-index: -1;
+            animation: zoomSlow 20s infinite alternate;
+        }
+
+        @keyframes zoomSlow {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(250,249,247, 0.9));
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            margin: 0 20px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .hero-catch {
+            display: block;
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            background: white;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* --- 2. NERVE: EMPATHY (Vertical Text) --- */
+        .empathy {
+            background: white;
+            text-align: center;
+            position: relative;
+        }
+
+        /* 装飾的なあしらい */
+        .deco-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            opacity: 0.05;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .deco-1 { top: -50px; left: -100px; }
+        .deco-2 { bottom: -50px; right: -100px; }
+
+        .empathy-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .empathy-title {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .empathy-card {
+            background: var(--bg-body);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 0 auto;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+        }
+
+        .empathy-card::before {
+            content: '“';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: serif;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        /* --- 3. NERVE: ENVIRONMENT (Horizontal Scroll for Mobile) --- */
+        .environment {
+            background: var(--primary-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header span {
+            color: var(--primary);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        /* 横スクロールコンテナ（スマホ用） */
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 20px 40px;
+            margin: 0 -20px; /* 親コンテナのpaddingを相殺 */
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+        }
+        
+        /* スクロールバー非表示 */
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .feature-card {
+            min-width: 260px; /* カード幅固定 */
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            scroll-snap-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .feature-icon-box {
+            width: 70px;
+            height: 70px;
+            background: #fff0f1; /* 薄いピンク */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Movie Section */
+        .movie-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .movie-frame {
+            position: relative;
+            width: 100%;
+            max-width: 350px; /* スマホ縦動画サイズ */
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .movie-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- 4. NERVE: STORY (Magazine Layout) --- */
+        .story {
+            background: white;
+        }
+
+        .story-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .story-image {
+            height: 300px;
+            background: url('https://images.unsplash.com/photo-1595152772835-219674b2a8a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+        }
+
+        .story-content {
+            padding: 40px 30px;
+            background: #fffcf8;
+        }
+
+        .story-tag {
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .story-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* --- 5. NERVE: MISSION --- */
+        .mission {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .mission h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .mission p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- 6. MUSCLE: STICKY CTA --- */
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 100;
+            transform: translateY(150%);
+            transition: transform 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+
+        .cta-btn-small {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        
+        .cta-btn-small:active {
+            transform: scale(0.95);
+        }
+
+        .btn-line-small {
+            background: #06c755;
+            color: white;
+        }
+
+        .btn-tel-small {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid #ddd;
+        }
+
+        .btn-apply-small {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* --- 7. FOOTER AREA --- */
+        .footer-cta {
+            background: white;
+            text-align: center;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            top: -30px; /* 重ね合わせ */
+        }
+
+        .cta-box {
+            background: #fff5f6; /* Very light pink */
+            padding: 50px 30px;
+            border-radius: 20px;
+            border: 1px solid #ffe0e3;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 769px) {
+            .hero h1 { font-size: 3rem; }
+            .scroll-container { 
+                justify-content: center; 
+                flex-wrap: wrap; 
+                overflow: visible; 
+            }
+            .story-layout { 
+                grid-template-columns: 1fr 1fr; 
+                align-items: center;
+            }
+            .sticky-cta {
+                width: 600px;
+                left: 50%;
+                transform: translateX(-50%) translateY(150%);
+            }
+            .sticky-cta.visible {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <span class="hero-catch">仕事も、プライベートも、もう諦めない。</span>
+            <h1>
+                [スタイリスト/アイリスト]<br>
+                私らしく輝ける場所が、<br>
+                ここにある。
+            </h1>
+            
+            <div class="hero-tags">
+                <span class="tag">#アシスタントOK</span>
+                <span class="tag">#練習は営業時間内</span>
+                <span class="tag">#土日休み相談可</span>
+                <span class="tag">#産休育休実績あり</span>
+            </div>
+
+            <a href="#cta" class="btn-main">
+                サロンの雰囲気を見る <i class="fas fa-arrow-down" style="margin-left:8px;"></i>
+            </a>
+        </div>
+    </header>
+
+    <section class="section-padding empathy">
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        
+        <div class="container empathy-container">
+            <h2 class="empathy-title" data-aos="fade-up">
+                毎日、何のために<br>
+                働いているんだろう…<br>
+                <span style="font-size:1rem; color:var(--text-light);">そう思ったことはありませんか？</span>
+            </h2>
+            
+            <div class="empathy-card" data-aos="fade-up" data-aos-delay="100">
+                <p>
+                    「お客様を綺麗にするのは好きだけど、人間関係に疲れてしまった」<br>
+                    「結婚や出産をしても、大好きな美容の仕事を続けたい」<br>
+                    「技術には自信がないけど、接客なら誰にも負けない」<br><br>
+                    そう感じるのは、あなたがもっと成長できる可能性を持っているからです。<br>
+                    今のモヤモヤは、新しい一歩を踏み出すサインかもしれません。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding environment">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span>OUR CULTURE</span>
+                <h2>安心して長く働ける<br>「お互い様」の文化</h2>
+            </div>
+
+            <div class="scroll-container">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-box"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>練習は営業時間内</h3>
+                    <p>夜遅くまでの練習はもう卒業。空き時間を有効活用し、プライベートの時間もしっかり確保できます。</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon-box"><i class="fas fa-child"></i></div>
+                    <h3>子育てとの両立</h3>
+                    <p>急なお子様の発熱なども「お互い様」。ママさんスタッフも多数在籍しており、助け合う風土があります。</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon-box"><i class="fas fa-users"></i></div>
+                    <h3>ノルマ・勧誘なし</h3>
+                    <p>数字に追われるストレスはありません。お客様一人ひとりと向き合う時間を大切にしてください。</p>
+                </div>
+            </div>
+
+            <div class="movie-section" data-aos="zoom-in">
+                <p style="margin-bottom:15px; font-weight:bold; color:var(--text-main);">サロンのリアルな1日（2分）</p>
+                <div class="movie-frame">
+                    <iframe src="https://www.youtube.com/embed/placeholder?controls=0" title="Salon Movie" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p style="margin-top:10px; font-size:0.85rem; color:var(--text-light);">※実際に働いているスタッフの様子です</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding story">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span>REAL VOICE</span>
+                <h2>「ここでの出会いが、<br>私を変えてくれた」</h2>
+            </div>
+
+            <div class="story-layout" data-aos="fade-up">
+                <div class="story-image"></div>
+                <div class="story-content">
+                    <span class="story-tag">スタイリスト / 入社3年目</span>
+                    <h3 class="story-title">自信がなかった私が、指名で予約がいっぱいになるまで。</h3>
+                    <p style="font-size:0.95rem; margin-bottom:20px;">
+                        以前のサロンでは、ただ数をこなす毎日で、自分の技術に自信が持てませんでした。<br><br>
+                        でもここは違いました。私のペースに合わせて先輩が丁寧に教えてくれて、失敗しても「ナイスチャレンジ！」と笑顔で励ましてくれる。<br><br>
+                        「あなたにお願いしたい」と言っていただけることが増え、今では仕事に行くのが楽しみです。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding mission">
+        <div class="container" data-aos="fade-up">
+            <h2>私たちの想い</h2>
+            <p style="margin-top: 20px; line-height: 2;">
+                仕事は、誰かを幸せにするためのもの。<br>
+                そして、働くあなた自身も<br>幸せであるべきもの。<br><br>
+                私たちは美容を通じて、<br>
+                関わるすべての人を笑顔にしたいと<br>本気で思っています。<br>
+                あなたの優しさが、誰かの救いになる仕事です。
+            </p>
+        </div>
+    </section>
+
+    <section class="section-padding footer-cta" id="cta">
+        <div class="container">
+            <div class="cta-box" data-aos="zoom-in">
+                <h2 style="font-size:1.5rem; margin-bottom:15px; color:var(--text-main);">まずは、サロンの雰囲気を<br>見に来ませんか？</h2>
+                <p style="margin-bottom:30px; font-size:0.95rem;">
+                    面接という堅苦しい形ではなく、<br>
+                    まずはサロン見学や、カジュアルなお話から始めましょう。<br>
+                    無理な勧誘は一切しませんのでご安心ください。
+                </p>
+                
+                <div style="display:grid; gap:15px;">
+                    <a href="#" class="btn-main" style="width:100%; max-width:100%; background:#06c755;">
+                        <i class="fab fa-line" style="margin-right:10px; font-size:1.2rem;"></i> LINEで気軽に質問する
+                    </a>
+                    <a href="#" class="btn-main" style="width:100%; max-width:100%;">
+                        <i class="far fa-envelope" style="margin-right:10px;"></i> サロン見学・応募する
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="sticky-cta" class="sticky-cta">
+        <a href="#" class="cta-btn-small btn-tel-small"><i class="fas fa-phone"></i> 電話</a>
+        <a href="#" class="cta-btn-small btn-line-small"><i class="fab fa-line"></i> LINE相談</a>
+        <a href="#cta" class="cta-btn-small btn-apply-small">Web応募</a>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 1000,
+            easing: 'ease-out-cubic',
+        });
+
+        // Sticky CTA Logic
+        const stickyCta = document.getElementById('sticky-cta');
+        const heroSection = document.querySelector('.hero');
+        
+        window.addEventListener('scroll', () => {
+            const heroBottom = heroSection.offsetHeight;
+            const scrollPos = window.scrollY;
+
+            // ヒーローセクションを過ぎたら表示
+            if (scrollPos > heroBottom / 2) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
